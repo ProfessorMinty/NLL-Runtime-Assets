@@ -250,3 +250,26 @@ an immutable annotated tag, and a separate purpose-limited pointer pull request.
 Keep that publisher disabled until its credential, repository-protection,
 recovery, rollback, and end-to-end authorization gates have all passed. Merely
 building or staging a candidate never makes it current.
+
+## Reviewing an HRV project export candidate
+
+The public contract for a Hughes Room Views selection is
+[`NLAssetProjectExportV1`](../schemas/nl-asset-project-export-v1.schema.json).
+The private exporter supplies a candidate with a project release ID, an immutable
+global catalog pin, and the ordered list of selected asset IDs and versions.
+A consumer resolves each listed version and its browser-safe variant metadata
+from the catalog at that pin. Any fallback must also be listed in the project
+selection. Every selected version must be ready and active in that release.
+
+A reviewer can verify a staged candidate from a trusted, full runtime checkout
+with the annotated runtime tags and preserved publisher refs available:
+
+```sh
+python tools/validate_project_export.py candidate.json --main FULL_REVIEWED_MAIN_SHA
+```
+
+The validator verifies runtime history, the source catalog hash and the exact
+selected versions, then prints the candidate's SHA-256 for the review receipt.
+The digest identifies the exact preview for HRV product approval. Approval and
+publication belong to the private publisher and the separate project artifact
+and pointer lanes. Running this check changes no manifest, release or pointer.
