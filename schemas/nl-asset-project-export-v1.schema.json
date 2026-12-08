@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ProfessorMinty/NLL-Runtime-Assets/main/schemas/nl-asset-project-export-v1.schema.json",
+  "title": "NLAssetProjectExportV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "releaseId", "sourceCatalog", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "projectId": { "const": "hughes-room-views" },
+    "releaseId": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^hrv-v1-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\.[1-9][0-9]*$"
+    },
+    "sourceCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["releaseId", "releaseArtifactCommit", "catalogSha256"],
+      "properties": {
+        "releaseId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^runtime-v1-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\.[1-9][0-9]*$"
+        },
+        "releaseArtifactCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "catalogSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assetId", "assetVersion"],
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "assetVersion": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+        }
+      }
+    }
+  }
+}
